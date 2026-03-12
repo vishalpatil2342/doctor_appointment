@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "439885287412",
+    "project_id": "my-donor-app",
+    "storage_bucket": "my-donor-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:439885287412:android:60985b396caf5fce8d73a1",
+        "android_client_info": {
+          "package_name": "com.example.doctor_booking_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "439885287412-lp8v3i6ljhc5bqt7mt2rragqe34sjvql.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR0MANwu7IkI8P2dZind1Qt0K7B9S51xw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "439885287412-lp8v3i6ljhc5bqt7mt2rragqe34sjvql.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "439885287412-7kgbkqjusm762v9p988r75dmovil0k4t.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.flutterProjects"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
