@@ -83,21 +83,27 @@ class _DashboardHomeView extends ConsumerWidget {
       slivers: [
         SliverAppBar(
           automaticallyImplyLeading: false,
-          expandedHeight: 140.0,
+          expandedHeight: 120.0,
           floating: true,
           pinned: true,
-          elevation: 0,
-          backgroundColor: const Color(0xFF0A417A), // Header updated to match
+          elevation: 2,
+          shadowColor: Colors.black.withValues(alpha: 0.1),
+          backgroundColor: Colors.white, 
           flexibleSpace: const FlexibleSpaceBar(
             title: Text(
               "Admin Dashboard",
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+              style: TextStyle(
+                color: Color(0xFF0A417A), // Admin Blue
+                fontWeight: FontWeight.bold, 
+                fontSize: 18
+              ),
             ),
             titlePadding: EdgeInsets.only(left: 16, bottom: 16),
+            centerTitle: false,
           ),
           actions: [
              IconButton(
-               icon: const Icon(Icons.person_add_alt_1, color: Colors.white),
+               icon: const Icon(Icons.person_add_alt_1, color: Color(0xFF0A417A)), // Admin Blue
                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddDoctorScreen())),
              ),
              const SizedBox(width: 8),

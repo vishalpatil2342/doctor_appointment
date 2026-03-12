@@ -1,5 +1,5 @@
 import 'package:doctor_booking_app/features/auth/domain/entities/app_user.dart';
-import 'package:doctor_booking_app/features/auth/presentation/screens/phone_auth_screen.dart';
+
 import 'package:doctor_booking_app/helpers/navigation_helper.dart';
 import 'package:doctor_booking_app/screens/forget_password.dart';
 import 'package:doctor_booking_app/features/auth/presentation/screens/register_screen.dart';

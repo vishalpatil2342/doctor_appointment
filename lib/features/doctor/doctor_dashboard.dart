@@ -165,11 +165,12 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
 
   Widget _buildPatientsTab(WidgetRef ref) {
     final patientsAsync = ref.watch(doctorPatientsProvider);
+    const themeColor = Color(0xFF488C8A);
 
     return Container(
       width: double.infinity,
       height: double.infinity,
-      color: const Color(0xFF488C8A), // Added solid theme background color
+      color: Colors.white,
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +178,7 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
           const Text(
             "My Patients",
             style: TextStyle(
-              color: Colors.white, // Changed to white for contrast
+              color: themeColor,
               fontSize: 26,
               fontWeight: FontWeight.bold,
             ),
@@ -187,15 +188,14 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
             child: patientsAsync.when(
               data: (patients) {
                 if (patients.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Text(
                       "No patients found.",
-                      style: TextStyle(color: Colors.white70), // Changed to off-white
+                      style: TextStyle(color: Colors.grey.shade600),
                     ),
                   );
                 }
                 return ListView.builder(
-                  // Removed horizontal padding since the parent Container already has 20px padding
                   itemCount: patients.length,
                   itemBuilder: (context, index) {
                     final patient = patients[index];
@@ -204,7 +204,7 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
                 );
               },
               loading: () => const Center(
-                child: CircularProgressIndicator(color: Colors.white), // Changed to white loader
+                child: CircularProgressIndicator(color: themeColor),
               ),
               error: (err, stack) => Center(
                 child: Text(
@@ -225,107 +225,178 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
     String patient,
     String status,
   ) {
+    const primaryColor = Color(0xFF488C8A);
+    final isCompleted = status == 'Completed';
+    final isCancelled = status == 'Cancelled';
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.grey.shade300),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          )
-        ]
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                patient,
-                style: const TextStyle(
-                  color: Colors.black, // Changed to black
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF488C8A).withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  time,
-                  style: const TextStyle(
-                    color: Color(0xFF488C8A), // Theme color
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            "Status: $status",
-            style: TextStyle(
-              fontWeight: FontWeight.w500,
-              color: status == 'Completed'
-                  ? Colors.green
-                  : (status == 'Cancelled'
-                        ? Colors.red
-                        : const Color(0xFF488C8A)),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () async {
-                    await ref
-                        .read(appointmentRepositoryProvider)
-                        .updateAppointmentStatus(id, "Completed");
-                    if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Visit Completed")),
-                      );
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF488C8A), // Theme color
-                    foregroundColor: Colors.white,
-                  ),
-                  child: const Text("Complete Visit"),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () async {
-                    await ref
-                        .read(appointmentRepositoryProvider)
-                        .updateAppointmentStatus(id, "Cancelled");
-                  },
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.red,
-                    side: const BorderSide(color: Colors.red),
-                  ),
-                  child: const Text("Cancel"),
-                ),
-              ),
-            ],
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 15,
+            offset: const Offset(0, 6),
           ),
         ],
+        border: Border.all(color: Colors.grey.shade100),
       ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: primaryColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: const Icon(Icons.person_outline, 
+                      color: primaryColor, size: 28),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          patient,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF2C3E50),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Icon(Icons.access_time, size: 14, color: Colors.grey.shade500),
+                            const SizedBox(width: 4),
+                            Text(
+                              time,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.grey.shade600,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            _buildStatusDot(status),
+                            const SizedBox(width: 4),
+                            Text(
+                              status,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: _getStatusColor(status),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (!isCompleted && !isCancelled) ...[
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _buildSecondaryButton(
+                        "Cancel",
+                        Colors.red.shade600,
+                        () async {
+                          await ref
+                              .read(appointmentRepositoryProvider)
+                              .updateAppointmentStatus(id, "Cancelled");
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _buildPrimaryButton(
+                        "Complete Visit",
+                        primaryColor,
+                        () async {
+                          await ref
+                              .read(appointmentRepositoryProvider)
+                              .updateAppointmentStatus(id, "Completed");
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text("Visit Completed")),
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatusDot(String status) {
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        color: _getStatusColor(status),
+        shape: BoxShape.circle,
+      ),
+    );
+  }
+
+  Color _getStatusColor(String status) {
+    switch (status) {
+      case 'Completed': return Colors.green;
+      case 'Cancelled': return Colors.red;
+      default: return const Color(0xFF488C8A);
+    }
+  }
+
+  Widget _buildPrimaryButton(String label, Color color, VoidCallback onPressed) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
+      ),
+      child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+    );
+  }
+
+  Widget _buildSecondaryButton(String label, Color color, VoidCallback onPressed) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: color,
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        backgroundColor: color.withOpacity(0.08),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
+      ),
+      child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
     );
   }
 

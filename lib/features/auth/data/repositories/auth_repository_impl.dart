@@ -60,7 +60,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final newUser = AppUser(
       uid: credential.user!.uid,
       email: email,
-      name: name,
+      name: _capitalizeName(name),
       role: role,
       specialty: specialty,
     );
@@ -95,7 +95,7 @@ class AuthRepositoryImpl implements AuthRepository {
         final newUser = AppUser(
           uid: userCred.user!.uid,
           email: userCred.user!.phoneNumber ?? 'No Email', // Store phone in the email field or add a phone field to AppUser
-          name: name != null && name.isNotEmpty ? name : 'Phone User',
+          name: _capitalizeName(name != null && name.isNotEmpty ? name : 'Phone User'),
           role: role,
         );
 
@@ -113,5 +113,13 @@ class AuthRepositoryImpl implements AuthRepository {
       }
     }
     return null;
+  }
+
+  String _capitalizeName(String name) {
+    if (name.isEmpty) return name;
+    return name.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
   }
 }

@@ -1,5 +1,5 @@
 import 'package:doctor_booking_app/features/admin/providers/admin_provider.dart';
-import 'package:doctor_booking_app/features/auth/presentation/providers/auth_provider.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../shared/widgets/custom_text_field.dart';
@@ -70,7 +70,7 @@ class _AddDoctorScreenState extends ConsumerState<AddDoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const adminColor = Colors.blue; // Matches your Admin theme
+    const adminColor = Color(0xFF0A417A); // Matches your Admin theme
 
     return Scaffold(
       appBar: AppBar(

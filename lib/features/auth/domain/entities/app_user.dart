@@ -1,5 +1,5 @@
 import 'package:doctor_booking_app/features/auth/presentation/widgets/role_selector.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+
 
 class AppUser {
   final String uid;

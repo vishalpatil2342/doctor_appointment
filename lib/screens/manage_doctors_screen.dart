@@ -64,17 +64,86 @@ class ManageDoctorsScreen extends ConsumerWidget {
                           onRemove: () async {
                             final confirm = await showDialog<bool>(
                               context: context,
-                              builder: (context) => AlertDialog(
-                                title: const Text("Remove Doctor?"),
-                                content: Text("Are you sure you want to remove Dr. ${doctor.name}? This will also cancel their appointments."),
-                                actions: [
-                                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text("Cancel")),
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context, true), 
-                                    style: TextButton.styleFrom(foregroundColor: Colors.red),
-                                    child: const Text("Remove")
+                              builder: (context) => Dialog(
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(16),
+                                        decoration: BoxDecoration(
+                                          color: Colors.red.shade50,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(Icons.warning_amber_rounded, 
+                                          size: 40, color: Colors.red.shade600),
+                                      ),
+                                      const SizedBox(height: 20),
+                                      const Text(
+                                        "Remove Doctor?",
+                                        style: TextStyle(
+                                          fontSize: 22, 
+                                          fontWeight: FontWeight.bold, 
+                                          color: Color(0xFF2C3E50)
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        "Are you sure you want to remove Dr. ${doctor.name}? This action will cancel all their upcoming appointments.",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          color: Colors.grey.shade600, 
+                                          fontSize: 15, 
+                                          height: 1.4
+                                        ),
+                                      ),
+                                      const SizedBox(height: 32),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: TextButton(
+                                              onPressed: () => Navigator.pop(context, false),
+                                              style: TextButton.styleFrom(
+                                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(15)
+                                                ),
+                                              ),
+                                              child: Text(
+                                                "Cancel", 
+                                                style: TextStyle(
+                                                  color: Colors.grey.shade700, 
+                                                  fontWeight: FontWeight.bold
+                                                )
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 12),
+                                          Expanded(
+                                            child: ElevatedButton(
+                                              onPressed: () => Navigator.pop(context, true),
+                                              style: ElevatedButton.styleFrom(
+                                                backgroundColor: Colors.red.shade600,
+                                                foregroundColor: Colors.white,
+                                                elevation: 0,
+                                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(15)
+                                                ),
+                                              ),
+                                              child: const Text(
+                                                "Remove", 
+                                                style: TextStyle(fontWeight: FontWeight.bold)
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
                             );
 
